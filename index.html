@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yoself VIBE · musicien Gospel & compositeur</title>
+  <!-- Google Fonts pour une typographie élégante -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome pour les icônes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #faf6ef;
+      color: #2b1f14;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Animation d'apparition douce */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- VARIABLES ---------- */
+    :root {
+      --bg-light: #faf6ef;
+      --bg-card: #ffffff;
+      --text-dark: #2b1f14;
+      --text-soft: #5a4a3a;
+      --accent: #b8860b;        /* or profond / doré gospel */
+      --accent-light: #d4a017;
+      --accent-deep: #8b6508;
+      --wine: #6b2c3e;          /* bordeaux profond */
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 20px 35px -8px rgba(0, 0, 0, 0.12), 0 8px 16px -6px rgba(0, 0, 0, 0.06);
+      --border-radius: 24px;
+    }
+
+    /* ---------- LAYOUT ---------- */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 6rem 0;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- TITRES ---------- */
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 2.8rem;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+      color: var(--text-dark);
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      border-radius: 4px;
+    }
+
+    /* ---------- BOUTONS ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      color: white;
+      font-weight: 600;
+      padding: 0.9rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 18px rgba(184, 134, 11, 0.3);
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, var(--accent-light), var(--accent));
+      transform: translateY(-3px);
+      box-shadow: 0 16px 28px rgba(184, 134, 11, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-dark);
+      border: 1.5px solid var(--text-dark);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--text-dark);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* ---------- HEADER / NAV ---------- */
+    header {
+      padding: 1.8rem 0;
+      position: sticky;
+      top: 0;
+      background-color: rgba(250, 246, 239, 0.9);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      transition: box-shadow 0.3s;
+      border-bottom: 1px solid rgba(184, 134, 11, 0.08);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.2s, transform 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ---------- HERO SECTION ---------- */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      padding: 2rem 0 5rem;
+    }
+
+    .hero-content {
+      flex: 1.2;
+    }
+
+    .hero-content .badge {
+      display: inline-block;
+      background: rgba(184, 134, 11, 0.12);
+      color: var(--accent-deep);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-content h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+      color: var(--text-dark);
+    }
+
+    .hero-content h1 span {
+      color: var(--accent);
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .hero-content p {
+      font-size: 1.25rem;
+      color: var(--text-soft);
+      max-width: 90%;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-photo {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Case photo hero – design avec cadre élégant */
+    .photo-case {
+      background: linear-gradient(145deg, #f0e6d6, #e5d5be);
+      border-radius: 32px;
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      border: 2px dashed rgba(184, 134, 11, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-case:hover {
+      transform: scale(1.01);
+      box-shadow: var(--shadow-md), 0 0 0 4px rgba(184, 134, 11, 0.1);
+    }
+
+    /* NOUVEAU : l'image remplit toute la case et est bien cadrée */
+    .photo-case img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;      /* le cadrage clé : l'image couvre la case sans déformation */
+      object-position: center; /* centrage du sujet */
+      display: block;
+      z-index: 1;
+    }
+
+    /* Petite superposition pour garder l'icône/texte visible si pas d'image (ou en filigrane) */
+    .photo-case i,
+    .photo-case span {
+      position: relative;
+      z-index: 2;
+    }
+
+    .photo-case i {
+      font-size: 3.5rem;
+      color: #b8a08a;
+      margin-bottom: 0.8rem;
+      opacity: 0.8;
+    }
+
+    .photo-case span {
+      font-size: 0.95rem;
+      color: #7a6a58;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    /* ---------- SECTION PARCOURS ---------- */
+    .parcours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .parcours-text p {
+      font-size: 1.15rem;
+      color: var(--text-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .parcours-highlight {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      margin-top: 2rem;
+      border-left: 6px solid var(--accent);
+    }
+
+    .parcours-highlight h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .parcours-highlight ul {
+      list-style: none;
+    }
+
+    .parcours-highlight li {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .parcours-highlight i {
+      color: var(--accent);
+      width: 20px;
+    }
+
+    /* Cases photos parcours – deux photos empilées */
+    .parcours-photos {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .photo-case.small {
+      aspect-ratio: 16 / 10;
+      max-width: 100%;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #ece0cf, #e0d0ba);
+    }
+
+    .photo-case.small i {
+      font-size: 2.5rem;
+    }
+
+    /* ---------- COMPÉTENCES ---------- */
+    .competences-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .competence-card {
+      background: var(--bg-card);
+      padding: 2rem 1.8rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(184, 134, 11, 0.06);
+    }
+
+    .competence-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(184, 134, 11, 0.2);
+    }
+
+    .competence-icon {
+      font-size: 2.2rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .competence-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .competence-card p {
+      color: var(--text-soft);
+      font-size: 1rem;
+    }
+
+    /* Barre de progression stylisée */
+    .progress-item {
+      margin-bottom: 1.6rem;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .progress-bar-bg {
+      height: 8px;
+      background: #ebe2d5;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      border-radius: 20px;
+      transition: width 1.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    /* Case photo compétences – format carré */
+    .competence-photo-wrapper {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 1rem;
+    }
+
+    .photo-case.square {
+      aspect-ratio: 1 / 1;
+      max-width: 280px;
+      border-radius: 24px;
+      margin-left: auto;
+    }
+
+    /* ---------- TALENT / GALERIE PHOTO ---------- */
+    .talent-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+
+    .talent-header h2 {
+      margin-bottom: 0;
+    }
+
+    .talent-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .photo-case.gallery {
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #ece1d1, #dfd0bb);
+      transition: all 0.35s ease;
+    }
+
+    .photo-case.gallery:hover {
+      transform: scale(1.02);
+      border-color: var(--accent);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.2);
+    }
+
+    .photo-case.gallery i {
+      font-size: 2rem;
+    }
+
+    .talent-quote {
+      text-align: center;
+      margin-top: 3rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--text-soft);
+      font-style: italic;
+      max-width: 750px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.5;
+    }
+
+    .talent-quote i {
+      color: var(--accent);
+      opacity: 0.7;
+      margin: 0 8px;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      padding: 3rem 0;
+      border-top: 1px solid rgba(184, 134, 11, 0.1);
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    footer a {
+      color: var(--accent-deep);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1024px) {
+      .hero-content h1 { font-size: 3.2rem; }
+      .parcours-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .competences-grid { grid-template-columns: repeat(2, 1fr); }
+      .talent-grid { grid-template-columns: repeat(3, 1fr); }
+      .competence-photo-wrapper { justify-content: flex-start; margin-top: 2rem; }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 1.5rem; }
+      section { padding: 4rem 0; }
+      h2 { font-size: 2.2rem; }
+      .hero { flex-direction: column-reverse; gap: 2.5rem; }
+      .hero-content p { max-width: 100%; }
+      .hero-content h1 { font-size: 2.8rem; }
+      .nav-links { gap: 1.5rem; }
+      .nav-links a:not(:last-child) { display: none; }
+      .competences-grid { grid-template-columns: 1fr; }
+      .talent-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-case { max-width: 340px; }
+      .talent-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 { font-size: 2.4rem; }
+      .talent-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn { justify-content: center; }
+    }
+
+    /* petite animation de flottement pour les cases photos (subtile) */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .float-soft {
+      animation: float 6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo">YOSELF<span>VIBE</span></a>
+      <div class="nav-links">
+        <a href="#parcours">Parcours</a>
+        <a href="#competences">Compétences</a>
+        <a href="#talent">Talent</a>
+        <a href="#" class="btn" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / PRÉSENTATION UTILISATEUR -->
+    <section class="container hero" id="accueil">
+      <div class="hero-content fade-up">
+        <div class="badge"><i class="fas fa-dove" style="margin-right: 6px;"></i> Musicien Gospel · compositeur · chantre</div>
+        <h1>Yoself <span>Vibe</span>,<br>la voix de l'Agneau</h1>
+        <p>Chantre, multi-instrumentiste et compositeur Gospel, je mets mon talent au service de la louange et de l'adoration. Entre tradition et modernité, chaque note porte un message d'espérance.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn"><i class="fas fa-play"></i> Écouter</a>
+          <a href="#talent" class="btn btn-outline">Découvrir</a>
+        </div>
+      </div>
+      <div class="hero-photo fade-up">
+        <!-- Case photo principale avec image -->
+        <div class="photo-case float-soft">
+          <img src="Images/IMG-20261107-WA0005.jpg" alt="Portrait du chantre Yoself Vibe">
+        </div>
+      </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section id="parcours" class="container">
+      <h2 class="fade-up">Parcours</h2>
+      <div class="parcours-grid">
+        <div class="parcours-text fade-up">
+          <p>Né dans une famille de choristes, j'ai grandi dans l'atmosphère des églises et des chorales Gospel. Très tôt, j'ai ressenti l'appel de servir Dieu à travers la musique et le chant.</p>
+          <p>Formé au chant lyrique et à la direction de chorale, j'ai ensuite exploré la production musicale pour moderniser le Gospel tout en gardant son âme. Aujourd'hui, je partage ce ministère à travers des albums, des concerts et des veillées de louange.</p>
+          <div class="parcours-highlight">
+            <h3><i class="fas fa-church" style="margin-right: 10px; color: var(--accent);"></i>Formations & ministères</h3>
+            <ul>
+              <li><i class="fas fa-check-circle"></i> Conservatoire – chant lyrique & direction de chœur</li>
+              <li><i class="fas fa-check-circle"></i> Institut de musique Gospel – composition & arrangement</li>
+              <li><i class="fas fa-check-circle"></i> Direction de chorale Gospel pendant 8 ans</li>
+              <li><i class="fas fa-check-circle"></i> Tournées de louange en Europe, Afrique et Amérique</li>
+              <li><i class="fas fa-check-circle"></i> Participation à des veillées et conventions Gospel internationales</li>
+            </ul>
+          </div>
+        </div>
+        <div class="parcours-photos fade-up">
+          <!-- Cases photos pour le parcours avec images -->
+          <div class="photo-case small">
+            <img src="Images/IMG-20261107-WA0011.jpg" alt="Concert Gospel en live">
+          </div>
+          <div class="photo-case small">
+            <img src="Images/IMG-20261107-WA0008.jpg" alt="Chorale en studio d'enregistrement">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPÉTENCES -->
+    <section id="competences" class="container">
+      <h2 class="fade-up">Compétences</h2>
+      <div class="competences-grid">
+        <div class="competence-card fade-up">
+          <i class="fas fa-microphone-alt competence-icon"></i>
+          <h3>Chant & instruments</h3>
+          <p>Chant lead, technique vocale Gospel, piano, orgue Hammond, guitare, basse. Une palette au service de la louange.</p>
+        </div>
+        <div class="competence-card fade-up">
+          <i class="fas fa-sliders-h competence-icon"></i>
+          <h3>Production Gospel</h3>
+          <p>MAO, mixage et mastering sur Ableton Live et Pro Tools. Arrangements pour chorales, groupes de louange et albums studio.</p>
+        </div>
+        <div class="competence-card fade-up">
+          <i class="fas fa-users competence-icon"></i>
+          <h3>Direction & ministère</h3>
+          <p>Direction de chorale, conduite de veillées de louange, encadrement de musiciens et formation de jeunes chantres.</p>
+        </div>
+      </div>
+
+      <!-- Barres de progression + case photo compétences -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;" class="fade-up">
+        <div>
+          <div class="progress-item">
+            <div class="progress-label"><span>Chant & technique vocale</span><span>96%</span></div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" data-width="96%"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-label"><span>Composition Gospel</span><span>92%</span></div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" data-width="92%"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-label"><span>Direction de chorale</span><span>90%</span></div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" data-width="90%"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-label"><span>Improvisation & adoration</span><span>94%</span></div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" data-width="94%"></div></div>
+          </div>
+        </div>
+        <!-- Case photo pour les compétences avec image -->
+        <div class="competence-photo-wrapper">
+          <div class="photo-case square">
+            <img src="images/studio-gospel.jpg" alt="L'artiste en studio Gospel">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TALENT / GALERIE -->
+    <section id="talent" class="container">
+      <div class="talent-header fade-up">
+        <h2>Talent</h2>
+        <span style="color: var(--text-soft); font-weight: 400;">Instants de louange & d'adoration</span>
+      </div>
+
+      <!-- Grille de 4 cases photos pour le talent avec images -->
+      <div class="talent-grid">
+        <div class="photo-case gallery fade-up">
+          <img src="images/galerie-concert.jpg" alt="Concert Gospel">
+        </div>
+        <div class="photo-case gallery fade-up">
+          <img src="images/galerie-studio.jpg" alt="Session studio">
+        </div>
+        <div class="photo-case gallery fade-up">
+          <img src="images/galerie-chorale.jpg" alt="Chorale backstage">
+        </div>
+        <div class="photo-case gallery fade-up">
+          <img src="images/galerie-portrait.jpg" alt="Portrait du chantre">
+        </div>
+      </div>
+
+      <div class="talent-quote fade-up">
+        <i class="fas fa-quote-left"></i> Que tout ce qui respire loue l'Éternel ! La musique est ma prière, ma louange et mon offrande. <i class="fas fa-quote-right"></i>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 Yoself Vibe · <a href="#">Instagram</a> · <a href="#">Spotify</a> · <a href="#">YouTube</a> · <a href="#">Facebook</a></p>
+      <p style="margin-top: 0.8rem; font-size: 0.85rem; opacity: 0.7;">Site vitrine – toutes les photos sont des emplacements réservés</p>
+    </div>
+  </footer>
+
+  <!-- ANIMATIONS JAVASCRIPT -->
+  <script>
+    (function() {
+      // 1. Animation d'apparition au scroll
+      const fadeElements = document.querySelectorAll('.fade-up, section');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            if (entry.target.id === 'competences' || entry.target.closest('#competences')) {
+              setTimeout(() => {
+                document.querySelectorAll('.progress-bar-fill').forEach(bar => {
+                  const width = bar.getAttribute('data-width');
+                  if (width) bar.style.width = width;
+                });
+              }, 300);
+            }
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+      fadeElements.forEach(el => observer.observe(el));
+
+      // 2. Initialisation des barres de progression
+      window.addEventListener('load', () => {
+        const competencesSection = document.getElementById('competences');
+        if (competencesSection) {
+          const rect = competencesSection.getBoundingClientRect();
+          const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+          if (isVisible) {
+            document.querySelectorAll('.progress-bar-fill').forEach(bar => {
+              const width = bar.getAttribute('data-width');
+              if (width) bar.style.width = width;
+            });
+          }
+        }
+
+        fadeElements.forEach(el => {
+          if (!el.classList.contains('visible')) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 100 && rect.bottom > 0) {
+              el.classList.add('visible');
+            }
+          }
+        });
+      });
+
+      // 3. Effet de parallaxe léger
+      const photoCases = document.querySelectorAll('.photo-case');
+      window.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 8;
+        const y = (e.clientY / window.innerHeight - 0.5) * 8;
+        photoCases.forEach(el => {
+          if (el.classList.contains('float-soft') || el.classList.contains('gallery')) {
+            el.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+          }
+        });
+      });
+
+      // 4. Scroll doux pour les ancres
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === "#") return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // 5. Ombre sur le header au scroll
+      window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 30) {
+          header.style.boxShadow = '0 6px 20px rgba(184, 134, 11, 0.08)';
+        } else {
+          header.style.boxShadow = 'none';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
